@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-dom-black: #0a0a0a;
+  --color-dom-white: #fcfcfc;
+  --color-dom-gray-light: #e5e5e5;
+  --color-dom-gray: #888888;
+  --color-dom-gray-dark: #1a1a1a;
+  --color-dom-gold: #c5a059;
+  --color-dom-gold-light: #e3c887;
+  
+  --font-sans: var(--font-inter), sans-serif;
+  --font-serif: var(--font-playfair), serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dom-black text-dom-white font-sans antialiased overflow-x-hidden selection:bg-dom-gold selection:text-dom-black;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal tracking-wide;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Hide scrollbar for clean look but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
